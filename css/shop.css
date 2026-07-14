@@ -1,0 +1,101 @@
+/* ===== затемнение и общий каркас выезжающих панелей ===== */
+.overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,.5);
+  opacity:0; pointer-events:none; transition:.25s; z-index:40;
+}
+.overlay.open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; top:0; left:0; height:100%; width:480px; max-width:92vw;
+  background:var(--bg-1); border-right:1px solid var(--gray-mid);
+  transform:translateX(-100%); transition:.28s cubic-bezier(.4,0,.2,1);
+  z-index:41; display:flex;
+}
+.drawer.open{ transform:translateX(0); }
+
+.drawer-tabs{
+  width:140px; background:var(--bg-2); border-right:1px solid var(--gray-mid);
+  display:flex; flex-direction:column; padding:14px 0; flex-shrink:0;
+}
+.drawer-tab{
+  padding:12px 16px; font-size:13px; color:var(--gray-soft); cursor:pointer;
+  border-left:3px solid transparent;
+}
+.drawer-tab:hover{ color:var(--white); }
+.drawer-tab.active{ color:var(--white); border-left-color:var(--red); background:rgba(201,74,63,.08); }
+
+.drawer-main{ flex:1; display:flex; flex-direction:column; min-width:0; }
+.drawer-main.full{ width:100%; }
+
+.drawer-head{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:16px 18px; border-bottom:1px solid var(--gray-mid);
+  font-family:var(--font-display); font-weight:700; font-size:16px;
+}
+.drawer-close{ cursor:pointer; color:var(--gray-soft); font-size:20px; }
+.drawer-close:hover{ color:var(--red); }
+
+/* ===== вертикальный слайдер каталога ===== */
+.slider{ flex:1; display:flex; min-height:0; }
+.slider-vertical{ flex-direction:column; padding:10px 14px; gap:6px; }
+
+.slider-track{ display:flex; gap:14px; overflow:auto; }
+.track-vertical{
+  flex-direction:column; flex:1; min-height:0;
+  scroll-snap-type:y mandatory;
+  padding:4px 2px;
+}
+.track-vertical::-webkit-scrollbar{ width:6px; }
+.track-vertical::-webkit-scrollbar-thumb{ background:var(--gray-mid); border-radius:4px; }
+
+.slide-arrow{
+  width:100%; height:28px; border-radius:6px; border:1px solid var(--gray-mid);
+  background:var(--bg-2); color:var(--gray-soft); cursor:pointer; flex-shrink:0;
+}
+.slide-arrow:hover{ color:var(--white); border-color:var(--red); }
+
+/* ===== карточка товара (полная ширина, т.к. список теперь вертикальный) ===== */
+.card{
+  scroll-snap-align:start; flex:0 0 auto;
+  display:flex; gap:12px; align-items:center;
+  background:var(--bg-2); border:1px solid var(--gray-mid); border-radius:10px;
+  padding:12px;
+}
+.card .icon{
+  width:64px; height:64px; border-radius:8px; flex-shrink:0;
+  background:linear-gradient(160deg,#2c2c2c,#1a1a1a);
+  display:flex; align-items:center; justify-content:center; font-size:26px;
+  border:1px solid var(--gray-mid);
+}
+.card .info{ flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; }
+.card h4{ margin:0; font-size:13px; font-family:var(--font-display); }
+.card p{ margin:0; font-size:11px; color:var(--gray-soft); line-height:1.35; }
+.card .row{ display:flex; align-items:center; justify-content:space-between; margin-top:4px; }
+.card .price{ font-family:var(--font-mono); color:var(--red); font-size:13px; }
+
+.buy{
+  background:var(--red-dim); color:var(--white); border:none; padding:6px 12px;
+  border-radius:6px; font-size:12px; cursor:pointer; font-family:var(--font-body); font-weight:500;
+}
+.buy:hover{ background:var(--red); }
+
+/* ===== панель пробирочных муравьёв ===== */
+.tube-list{
+  flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:12px;
+}
+.tube-card{
+  display:flex; align-items:center; gap:14px;
+  background:var(--bg-2); border:1px solid var(--gray-mid); border-radius:10px; padding:12px;
+}
+.tube-card .tube-icon{ font-size:28px; }
+.tube-card .tube-name{ font-family:var(--font-display); font-size:13px; }
+.tube-card .tube-count{ margin-left:auto; font-family:var(--font-mono); color:var(--gray-soft); font-size:12px; }
+
+.tube-add{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  border:1px dashed var(--gray-line); border-radius:10px; padding:20px;
+  cursor:pointer; color:var(--gray-soft); transition:.15s;
+}
+.tube-add:hover{ border-color:var(--red); color:var(--white); background:rgba(201,74,63,.08); }
+.tube-add .plus{ font-size:24px; }
+.tube-add span.label{ font-size:11px; }

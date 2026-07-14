@@ -1,0 +1,23 @@
+/*
+  Все цвета и общие значения — в одном файле.
+  Если захочешь поменять цветовую схему всей игры — меняй только тут.
+*/
+:root{
+  --bg-0:#141414;
+  --bg-1:#1c1c1c;
+  --bg-2:#262626;
+
+  --gray-mid:#3a3a3a;
+  --gray-line:#4a4a4a;
+  --gray-soft:#8a8a8a;
+
+  --white:#ece9e4;
+
+  --red:#c94a3f;
+  --red-dim:#7a2f28;
+  --red-glow:rgba(201,74,63,.35);
+
+  --font-display:'Space Grotesk', sans-serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'IBM Plex Mono', monospace;
+}

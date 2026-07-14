@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Муравьиная ферма — прототип</title>
+
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/topbar.css">
+<link rel="stylesheet" href="css/hexgrid.css">
+<link rel="stylesheet" href="css/shop.css">
+<link rel="stylesheet" href="css/modal.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== ВЕРХНЯЯ ПАНЕЛЬ ===== -->
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span>МУРАВЬИНАЯ ФЕРМА</div>
+
+    <div class="stats">
+      <div class="stat"><b id="moneyCount">2 400</b><span class="label">монет</span></div>
+      <div class="stat"><b id="antCount">12</b><span class="label">муравьёв</span></div>
+      <div class="stat"><b id="speciesCount">1</b><span class="label">видов</span></div>
+      <div class="stat"><b id="topRank">#128</b><span class="label">топ</span></div>
+      <div class="level-pill">Ур. <span id="lvl">1</span></div>
+    </div>
+
+    <div class="toolbtns">
+      <button class="toolbtn" id="btnShop" data-tip="Магазин">🛒</button>
+      <button class="toolbtn" id="btnGuide" data-tip="Справочник видов">📖</button>
+      <button class="toolbtn" id="btnTube" data-tip="Пробирочные муравьи">🧪</button>
+      <button class="toolbtn" id="btnSettings" data-tip="Настройки">⚙️</button>
+    </div>
+  </div>
+
+  <!-- ===== ИГРОВОЕ ПОЛЕ ===== -->
+  <div class="stage">
+    <div class="hexfield" id="hexfield"></div>
+  </div>
+</div>
+
+<!-- ===== ЗАТЕМНЕНИЕ ЗА ОКНАМИ ===== -->
+<div class="overlay" id="overlay"></div>
+
+<!-- ===== МАГАЗИН (выезжающая панель слева, с вертикальным слайдером) ===== -->
+<div class="drawer" id="shopDrawer">
+  <div class="drawer-tabs" id="drawerTabs">
+    <div class="drawer-tab active" data-cat="ants">Муравьи</div>
+    <div class="drawer-tab" data-cat="feed">Кормовые культуры</div>
+    <div class="drawer-tab" data-cat="syrup">Сиропы</div>
+    <div class="drawer-tab" data-cat="formicaria">Формикарии</div>
+    <div class="drawer-tab" data-cat="deco">Украшения</div>
+    <div class="drawer-tab" data-cat="misc">Прочее</div>
+  </div>
+  <div class="drawer-main">
+    <div class="drawer-head">
+      <span id="drawerTitle">Муравьи</span>
+      <span class="drawer-close" id="shopClose">✕</span>
+    </div>
+    <div class="slider slider-vertical">
+      <button class="slide-arrow" id="prevBtn">▲</button>
+      <div class="slider-track track-vertical" id="track"></div>
+      <button class="slide-arrow" id="nextBtn">▼</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ПРОБИРОЧНЫЕ МУРАВЬИ (выезжающая панель слева, без вкладок) ===== -->
+<div class="drawer no-tabs" id="tubeDrawer">
+  <div class="drawer-main full">
+    <div class="drawer-head">
+      <span>Пробирочные муравьи</span>
+      <span class="drawer-close" id="tubeClose">✕</span>
+    </div>
+    <div class="tube-list" id="tubeList"></div>
+  </div>
+</div>
+
+<!-- ===== ПРОСТОЕ МОДАЛЬНОЕ ОКНО (справочник / настройки) ===== -->
+<div class="modal" id="modal">
+  <span class="close" id="modalClose">✕</span>
+  <h3 id="modalTitle"></h3>
+  <div id="modalBody" class="modal-body"></div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
